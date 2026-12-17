@@ -5,6 +5,7 @@ import { createScene } from './scene.js';
 import { GASES, T_MIN, T_MAX, V_MIN, V_MAX, DEFAULT_DESIGN, worldFrom, speedOf, pressureLabel, encodeDesign, decodeDesign } from './design.js';
 import { RECORDINGS, RECORDINGS_NOTE, urlToBuffer } from './recordings.js';
 import { TAGS, getKey, setKey, searchTracks, fetchAudio } from './catalog.js';
+import * as Tone from 'tone';
 import { recordClip, shareFile, download } from './share.js';
 
 const $ = (s) => document.querySelector(s);
@@ -560,6 +561,7 @@ function clipInfo() {
   return {
     name: w.name, a: w.a, b: w.b, g: w.g,
     shift: Math.abs(st) < 0.05 ? 'same pitch as Earth' : (st > 0 ? '↑ ' : '↓ ') + Math.abs(st).toFixed(1) + ' semitones',
+    credit: state.screen === 'play' ? (state.title || '').split(' · ').slice(1).join(' · ') : '',
     line: state.screen === 'pad' ? 'played live on the planet' : state.screen === 'voice' ? 'a voice from another world' : (state.title || 'Music').split(' · ')[0].slice(0, 38)
   };
 }
@@ -567,6 +569,7 @@ async function startClip(btn) {
   if (clipAbort) { clipAbort.abort(); return; }
   await engine.init();
   if (state.screen === 'play' && !state.playing) { engine.play(); setPlaying(true); }
+  toast('Recording 10 seconds. Keep this screen open.', 3200);
   clipAbort = new AbortController();
   $$('[data-rec]').forEach((b) => b.classList.add('live'));
   const label = (n) => $$('[data-rec]').forEach((b) => (b.textContent = `■ ${Math.ceil(n)}s`));
@@ -586,16 +589,34 @@ async function startClip(btn) {
     toast("This browser can't record clips");
   } finally {
     clipAbort = null;
-    $$('[data-rec]').forEach((b) => { b.classList.remove('live'); b.textContent = '● Clip'; });
+    $$('[data-rec]').forEach((b) => { b.classList.remove('live'); b.textContent = '↗ Share'; });
   }
 }
 $$('[data-rec]').forEach((b) => b.addEventListener('click', () => startClip(b)));
 $('#clip-close').addEventListener('click', () => { $('#clip').hidden = true; $('#clip-video').pause(); });
+// A link to the world you are on. Worlds you designed travel inside the link; the others use a short
+// /w/<id> address whose page carries a preview picture (see api/w.js).
+function worldLink(i = state.world) {
+  const w = WORLDS[i];
+  const base = location.origin + location.pathname;
+  if (i === CUSTOM) return base + encodeDesign(w);
+  const local = /^(localhost|127\.|\[::1\])/.test(location.hostname);
+  return local ? `${base}?w=${w.id}` : `${location.origin}/w/${w.id}`;
+}
+$('#clip-wa').addEventListener('click', () => {
+  const w = WORLDS[state.world];
+  const text = `This is how music sounds on ${w.name} 🪐 Try it, free: ${worldLink()}`;
+  window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
+});
+$('#clip-link').addEventListener('click', async () => {
+  const url = worldLink();
+  try { await navigator.clipboard.writeText(url); toast('Link copied'); } catch { toast(url, 6000); }
+});
 $('#clip-save').addEventListener('click', () => clipBlob && download(clipBlob, clipName));
 $('#clip-share').addEventListener('click', async () => {
   if (!clipBlob) return;
   try {
-    const r = await shareFile(clipBlob, clipName, `Listen to this on ${WORLDS[state.world].name}`);
+    const r = await shareFile(clipBlob, clipName, `This is how music sounds on ${WORLDS[state.world].name}. Try it: ${worldLink()}`);
     if (r === 'nofiles') { download(clipBlob, clipName); toast('Saved. Sharing files is not supported here.'); }
   } catch (e) {
     if (!e || e.name !== 'AbortError') { download(clipBlob, clipName); toast('Saved instead'); }
@@ -661,6 +682,24 @@ function tick(now) {
   requestAnimationFrame(tick);
 }
 
+/* ---------- phones: wake the audio back up, and never leave the mic open in the background ---------- */
+async function wakeAudio() {
+  if (!engine.ready) return;
+  const c = Tone.getContext().rawContext;
+  if (c.state !== 'running') { try { await c.resume(); } catch {} }
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    if (engine.mic) {
+      engine.micOff();
+      $('#live').classList.remove('on');
+      $('#live').textContent = 'Live mic';
+    }
+  } else wakeAudio();
+});
+window.addEventListener('pageshow', wakeAudio);
+window.addEventListener('pointerdown', wakeAudio, { passive: true });
+
 /* ---------- boot ---------- */
 const shared = decodeDesign(location.hash);
 if (shared) {
@@ -670,6 +709,14 @@ if (shared) {
   state.world = CUSTOM;
   paintDesign();
   say(`A shared world is ready: ${WORLDS[CUSTOM].name}. Pick a sound to hear it.`);
+}
+else {
+  const wid = new URLSearchParams(location.search).get('w');
+  const wi = WORLDS.findIndex((x, i) => i !== CUSTOM && x.id === wid);
+  if (wi >= 0) {
+    state.world = wi;
+    say(`A friend sent you ${WORLDS[wi].name}. Pick a sound to hear it there.`);
+  }
 }
 view.setWorld(WORLDS[state.world], true);
 show('music');

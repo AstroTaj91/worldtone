@@ -6,6 +6,7 @@ const W = 720, H = 1280;
 
 const MIMES = [
   'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
+  'video/mp4;codecs=avc1,mp4a.40.2',
   'video/webm;codecs=vp9,opus',
   'video/webm;codecs=vp8,opus',
   'video/webm'
@@ -82,11 +83,22 @@ export async function recordClip({ engine, view, info, seconds = 10, onTick, sig
       const x = W / 2 - total / 2 + k * (bw + gap);
       ctx.beginPath(); ctx.roundRect(x, 1120 - h, bw, h, 7); ctx.fill();
     }
+    ctx.textAlign = 'center';
     ctx.fillStyle = '#5d6975';
     ctx.font = '500 22px ui-rounded, Inter, system-ui, sans-serif';
     ctx.letterSpacing = '8px';
-    ctx.fillText('WORLDTONE', W / 2, 1210);
+    ctx.fillText('WORLDTONE', W / 2, 1182);
     ctx.letterSpacing = '0px';
+    if (i.credit) {
+      ctx.fillStyle = '#6d7885';
+      ctx.font = '400 20px ui-rounded, Inter, system-ui, sans-serif';
+      let c = i.credit;
+      while (c.length > 4 && ctx.measureText(c).width > W - 80) c = c.slice(0, -2);
+      ctx.fillText(c === i.credit ? c : c.trimEnd() + '…', W / 2, 1222);
+    }
+    ctx.fillStyle = `rgba(${i.g},0.9)`;
+    ctx.font = '600 24px ui-rounded, Inter, system-ui, sans-serif';
+    ctx.fillText('worldtone.vercel.app', W / 2, 1256);
     // progress line
     ctx.fillStyle = `rgba(${i.g},0.85)`;
     ctx.fillRect(0, H - 6, W * Math.min(1, el / seconds), 6);

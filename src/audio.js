@@ -335,15 +335,17 @@ export class Engine {
     const raw = Tone.getContext().rawContext;
     const node = raw.createMediaStreamSource(stream);
     const g = new Tone.Gain(1.4);
+    const lim = new Tone.Limiter(-6); // a loud shout or a cough must not spike the pitch shifter
     Tone.connect(node, g);
-    g.connect(this.src);
-    this.mic = { stream, node, g };
+    g.chain(lim, this.src);
+    this.mic = { stream, node, g, lim };
   }
 
   micOff() {
     if (!this.mic) return;
     try { this.mic.node.disconnect(); } catch {}
     this.mic.g.dispose();
+    this.mic.lim.dispose();
     this.mic.stream.getTracks().forEach((t) => t.stop());
     this.mic = null;
   }
