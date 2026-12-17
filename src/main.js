@@ -7,6 +7,7 @@ import { RECORDINGS, RECORDINGS_NOTE, urlToBuffer } from './recordings.js';
 import { TAGS, getKey, setKey, searchTracks, fetchAudio } from './catalog.js';
 import * as Tone from 'tone';
 import { recordClip, shareFile, download } from './share.js';
+import { renderWorld } from './export.js';
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -555,6 +556,10 @@ $('#pad-back').addEventListener('click', () => show('music'));
 
 /* ================= clip: record the planet and share it ================= */
 let clipBlob = null, clipName = '', clipAbort = null;
+// Journey: one song travels Earth > Mars > Titan > Venus > Jupiter > Sarin, 5 seconds each, recorded as one clip
+const JOURNEY = [0, 1, 2, 3, 4, 5];
+const JOURNEY_STEP = 5;
+let journey = null;
 function clipInfo() {
   const w = WORLDS[state.world];
   const st = engine.st;
@@ -562,38 +567,91 @@ function clipInfo() {
     name: w.name, a: w.a, b: w.b, g: w.g,
     shift: Math.abs(st) < 0.05 ? 'same pitch as Earth' : (st > 0 ? '↑ ' : '↓ ') + Math.abs(st).toFixed(1) + ' semitones',
     credit: state.screen === 'play' ? (state.title || '').split(' · ').slice(1).join(' · ') : '',
-    line: state.screen === 'pad' ? 'played live on the planet' : state.screen === 'voice' ? 'a voice from another world' : (state.title || 'Music').split(' · ')[0].slice(0, 38)
+    line: journey ? `stop ${journey.k + 1} of ${JOURNEY.length} on the journey` : state.screen === 'pad' ? 'played live on the planet' : state.screen === 'voice' ? 'a voice from another world' : (state.title || 'Music').split(' · ')[0].slice(0, 38)
   };
 }
-async function startClip(btn) {
+async function startClip(opts = {}) {
   if (clipAbort) { clipAbort.abort(); return; }
   await engine.init();
+  const isJourney = !!opts.journey;
+  const seconds = isJourney ? JOURNEY.length * JOURNEY_STEP : 10;
   if (state.screen === 'play' && !state.playing) { engine.play(); setPlaying(true); }
-  toast('Recording 10 seconds. Keep this screen open.', 3200);
+  const home = state.world;
+  const timers = [];
+  if (isJourney) {
+    journey = { k: 0 };
+    JOURNEY.forEach((w, k) => timers.push(setTimeout(() => { journey.k = k; selectWorld(w); }, k * JOURNEY_STEP * 1000)));
+    selectWorld(JOURNEY[0]);
+  }
+  toast(isJourney ? 'Recording the journey, 30 seconds. Keep this screen open.' : 'Recording 10 seconds. Keep this screen open.', 3200);
   clipAbort = new AbortController();
-  $$('[data-rec]').forEach((b) => b.classList.add('live'));
-  const label = (n) => $$('[data-rec]').forEach((b) => (b.textContent = `■ ${Math.ceil(n)}s`));
-  label(10);
+  const btns = $$('[data-rec],[data-journey]');
+  btns.forEach((b) => { b.dataset.t = b.dataset.t || b.textContent; b.classList.add('live'); });
+  const label = (n) => btns.forEach((b) => (b.textContent = `■ ${Math.ceil(n)}s`));
+  label(seconds);
   try {
-    const out = await recordClip({ engine, view, info: clipInfo, seconds: 10, onTick: label, signal: clipAbort.signal });
+    const out = await recordClip({ engine, view, info: clipInfo, seconds, onTick: label, signal: clipAbort.signal });
     if (!out || !out.blob.size) { toast('Clip cancelled'); return; }
-    clipBlob = out.blob;
-    clipName = `Worldtone ${WORLDS[state.world].name}.${out.ext}`.replace(/[^\p{L}\p{N} ._-]/gu, '');
-    const v = $('#clip-video');
-    if (v.src) URL.revokeObjectURL(v.src);
-    v.src = URL.createObjectURL(clipBlob);
-    $('#clip').hidden = false;
-    v.play().catch(() => {});
+    openOverlay({ blob: out.blob, kind: 'video', name: `Worldtone ${isJourney ? 'Journey' : WORLDS[state.world].name}.${out.ext}`.replace(/[^\p{L}\p{N} ._-]/gu, '') });
   } catch (e) {
     console.error(e);
     toast("This browser can't record clips");
   } finally {
+    timers.forEach(clearTimeout);
+    if (isJourney) { journey = null; selectWorld(home); }
     clipAbort = null;
-    $$('[data-rec]').forEach((b) => { b.classList.remove('live'); b.textContent = '↗ Share'; });
+    btns.forEach((b) => { b.classList.remove('live'); b.textContent = b.dataset.t; });
   }
 }
-$$('[data-rec]').forEach((b) => b.addEventListener('click', () => startClip(b)));
-$('#clip-close').addEventListener('click', () => { $('#clip').hidden = true; $('#clip-video').pause(); });
+
+// the card that appears after a clip or an audio file is made
+function openOverlay({ blob, kind, name, credit }) {
+  clipBlob = blob;
+  clipName = name;
+  const v = $('#clip-video'), a = $('#clip-audio');
+  [v, a].forEach((m) => { if (m.src) URL.revokeObjectURL(m.src); m.pause(); });
+  const url = URL.createObjectURL(blob);
+  v.hidden = kind !== 'video';
+  a.hidden = kind !== 'audio';
+  const m = kind === 'video' ? v : a;
+  m.src = url;
+  $('#clip-hint').textContent = kind === 'video'
+    ? 'Tap Share video, pick Instagram or Facebook, then Story. Or send it on WhatsApp.'
+    : 'Save it, then set it as a ringtone or alarm, or use it as sound in a video.' + (credit ? ` Music credit: ${credit}.` : '');
+  $('#clip-share').textContent = kind === 'video' ? 'Share video' : 'Share audio';
+  $('#clip').hidden = false;
+  m.play().catch(() => {});
+}
+
+async function exportAudio() {
+  const w = WORLDS[state.world];
+  let buffer, kind, seconds;
+  if (state.screen === 'voice' && lastVoice) {
+    buffer = lastVoice; kind = 'voice'; seconds = lastVoice.duration + Math.min(4, w.decay);
+  } else if (engine.hasBuffer && state.screen !== 'voice') {
+    buffer = engine.player.buffer.get(); kind = 'song'; seconds = Math.min(30, engine.duration || 30);
+  } else {
+    toast(state.screen === 'voice' ? 'Record your voice first, then tap Audio' : 'Pick a song first');
+    return;
+  }
+  const btns = $$('[data-audio]');
+  btns.forEach((b) => { b.dataset.t = b.dataset.t || b.textContent; b.textContent = 'Making…'; b.disabled = true; });
+  try {
+    await engine.init();
+    const out = await renderWorld({ buffer, world: w, soft: engine.soft, kind, seconds });
+    const credit = kind === 'song' ? (state.title || '').split(' · ').slice(1).join(' · ') : '';
+    openOverlay({ blob: out.blob, kind: 'audio', credit, name: `Worldtone ${w.name}.${out.ext}`.replace(/[^\p{L}\p{N} ._-]/gu, '') });
+  } catch (e) {
+    console.error(e);
+    toast("Couldn't make the audio file here");
+  } finally {
+    btns.forEach((b) => { b.textContent = b.dataset.t; b.disabled = false; });
+  }
+}
+$$('[data-rec]').forEach((b) => b.addEventListener('click', () => startClip()));
+$$('[data-journey]').forEach((b) => b.addEventListener('click', () => startClip({ journey: true })));
+$$('[data-audio]').forEach((b) => b.addEventListener('click', exportAudio));
+$('#clip-close').addEventListener('click', () => { $('#clip').hidden = true; $('#clip-video').pause(); $('#clip-audio').pause(); });
 // A link to the world you are on. Worlds you designed travel inside the link; the others use a short
 // /w/<id> address whose page carries a preview picture (see api/w.js).
 function worldLink(i = state.world) {

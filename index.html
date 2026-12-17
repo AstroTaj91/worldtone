@@ -107,6 +107,10 @@
     </div>
     <div class="bars" id="bars"></div>
     <div class="orbs" id="orbs-play"></div>
+    <div class="row">
+      <button class="chip chrome" data-journey type="button">✦ Journey</button>
+      <button class="chip chrome" data-audio type="button">♪ Audio file</button>
+    </div>
     <div class="row ctrl">
       <button class="link" id="back-world" type="button">‹ Worlds</button>
       <button id="toggle" class="round liquid" type="button" aria-label="Play or pause"><span class="ring"></span><svg viewBox="0 0 24 24" width="26" height="26"><g id="ico-pause"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></g><path id="ico-play" d="M8 5.5v13l11-6.5z" style="display:none"/></svg></button>
@@ -124,6 +128,7 @@
     <div class="row">
       <button class="link" id="voice-back" type="button">‹ Back</button>
       <button class="chip chrome" id="live" type="button">Live mic</button>
+      <button class="chip chrome" data-audio type="button">♪ Audio</button>
       <button class="chip chrome rec" data-rec type="button">↗ Share</button>
     </div>
   </section>
@@ -142,6 +147,7 @@
   <div id="clip" hidden>
     <div class="clip-card">
       <video id="clip-video" playsinline controls loop></video>
+      <audio id="clip-audio" controls loop hidden></audio>
       <p class="msg" id="clip-hint">Tap Share, pick Instagram or Facebook, then Story. Or send it on WhatsApp.</p>
       <div class="row">
         <button class="chip chrome" id="clip-share" type="button">Share video</button>
