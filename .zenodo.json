@@ -1,0 +1,9 @@
+{
+  "title": "Worldtone: hear sound as it would be heard on other worlds",
+  "upload_type": "software",
+  "description": "<p>A browser app that plays any sound with the pitch shift, muffling and echo it would have in the atmosphere of Mars, Titan, Venus, Jupiter or an invented world, using the speed of sound c = sqrt(gamma R T / M). Simplified teaching model. Built with Claude (Anthropic).</p>",
+  "creators": [{"name": "Sarin, Tajin", "affiliation": "Tempus Innovation Corp."}],
+  "license": "MIT",
+  "keywords": ["acoustics", "planetary science", "speed of sound", "Web Audio", "education"],
+  "access_right": "open"
+}

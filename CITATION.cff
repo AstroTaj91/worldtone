@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Worldtone: hear sound as it would be heard on other worlds"
+type: software
+version: 1.0.0
+date-released: 2026-12-17
+license: MIT
+authors:
+  - family-names: Sarin
+    given-names: Tajin
+    affiliation: "Tempus Innovation Corp."
+repository-code: "https://github.com/AstroTaj91/worldtone"
+abstract: "A browser app that plays sound with the pitch shift, muffling and echo it would have in the atmosphere of Mars, Titan, Venus, Jupiter or an invented world. Simplified physics, built with Claude (Anthropic)."
+keywords: [acoustics, planetary science, speed of sound, Web Audio, Tone.js, Three.js, education]

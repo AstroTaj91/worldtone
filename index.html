@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#05070a" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CjxkZWZzPgo8cmFkaWFsR3JhZGllbnQgaWQ9InMiIGN4PSIzNiUiIGN5PSIzMCUiIHI9IjgwJSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmIi8+PHN0b3Agb2Zmc2V0PSIuMjUiIHN0b3AtY29sb3I9IiNjZmUzZjUiLz48c3RvcCBvZmZzZXQ9Ii42IiBzdG9wLWNvbG9yPSIjNWY4NmIwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMGQxYTJjIi8+PC9yYWRpYWxHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJyIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMCI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjN2ZkNmZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjOWI4Y2ZmIi8+PC9saW5lYXJHcmFkaWVudD4KPGNsaXBQYXRoIGlkPSJmIj48cmVjdCB4PSIwIiB5PSIzMiIgd2lkdGg9IjY0IiBoZWlnaHQ9IjMyIi8+PC9jbGlwUGF0aD48L2RlZnM+CjxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSIjMDUwNzBhIi8+CjxlbGxpcHNlIGN4PSIzMiIgY3k9IjMyIiByeD0iMjgiIHJ5PSI4LjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNyKSIgc3Ryb2tlLXdpZHRoPSIzLjQiIHRyYW5zZm9ybT0icm90YXRlKC0yMiAzMiAzMikiLz4KPGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMTYuNSIgZmlsbD0idXJsKCNzKSIvPgo8ZWxsaXBzZSBjeD0iMzIiIGN5PSIzMiIgcng9IjI4IiByeT0iOC41IiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcikiIHN0cm9rZS13aWR0aD0iMy40IiB0cmFuc2Zvcm09InJvdGF0ZSgtMjIgMzIgMzIpIiBjbGlwLXBhdGg9InVybCgjZikiLz4KPC9zdmc+Cg==" />
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CjxkZWZzPgo8cmFkaWFsR3JhZGllbnQgaWQ9InMiIGN4PSIzNiUiIGN5PSIzMCUiIHI9IjgwJSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZmIi8+PHN0b3Agb2Zmc2V0PSIuMjUiIHN0b3AtY29sb3I9IiNjZmUzZjUiLz48c3RvcCBvZmZzZXQ9Ii42IiBzdG9wLWNvbG9yPSIjNWY4NmIwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMGQxYTJjIi8+PC9yYWRpYWxHcmFkaWVudD4KPGxpbmVhckdyYWRpZW50IGlkPSJyIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMCI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjN2ZkNmZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjOWI4Y2ZmIi8+PC9saW5lYXJHcmFkaWVudD4KPGNsaXBQYXRoIGlkPSJmIj48cmVjdCB4PSIwIiB5PSIzMiIgd2lkdGg9IjY0IiBoZWlnaHQ9IjMyIi8+PC9jbGlwUGF0aD48L2RlZnM+CjxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE0IiBmaWxsPSIjMDUwNzBhIi8+CjxlbGxpcHNlIGN4PSIzMiIgY3k9IjMyIiByeD0iMjgiIHJ5PSI4LjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNyKSIgc3Ryb2tlLXdpZHRoPSIzLjQiIHRyYW5zZm9ybT0icm90YXRlKC0yMiAzMiAzMikiLz4KPGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMTYuNSIgZmlsbD0idXJsKCNzKSIvPgo8ZWxsaXBzZSBjeD0iMzIiIGN5PSIzMiIgcng9IjI4IiByeT0iOC41IiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcikiIHN0cm9rZS13aWR0aD0iMy40IiB0cmFuc2Zvcm09InJvdGF0ZSgtMjIgMzIgMzIpIiBjbGlwLXBhdGg9InVybCgjZikiLz4KPC9zdmc+Cg==" />
+<title>Worldtone — hear music on other worlds</title>
+</head>
+<body>
+<div id="app" data-screen="music">
+  <canvas id="gl"></canvas>
+  <div id="glow"></div>
+  <div id="drag-veil"><span>Drop it</span></div>
+
+  <header id="brand"><i></i><span>WORLDTONE</span></header>
+
+  <!-- 1 · MUSIC -->
+  <section class="screen on" id="s-music">
+    <p class="kicker">Step 1</p>
+    <button id="drop" class="liquid big" type="button">
+      <span class="ring"></span>
+      <span class="lbl">Drop a song</span>
+      <small>or tap to browse</small>
+    </button>
+    <input id="file" type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a,.flac,.aac" hidden />
+    <div class="row sources">
+      <span class="or">pick from</span>
+      <button class="chip chrome" data-shelf="samples" type="button">Samples</button>
+      <button class="chip chrome" data-shelf="space" type="button">Space</button>
+      <button class="chip chrome" data-shelf="songs" type="button">Songs</button>
+    </div>
+    <div class="row sources">
+      <span class="or">or make sound</span>
+      <button class="chip chrome" id="go-voice" type="button">Your voice</button>
+      <button class="chip chrome" id="go-pad" type="button">Play the planet</button>
+    </div>
+    <p id="load-msg" class="msg"></p>
+  </section>
+
+  <!-- 1b · SHELF -->
+  <section class="screen tall" id="s-shelf">
+    <div class="row tabs" id="shelf-tabs">
+      <button class="chip chrome" data-tab="samples" type="button">Samples</button>
+      <button class="chip chrome" data-tab="space" type="button">Space</button>
+      <button class="chip chrome" data-tab="songs" type="button">Songs</button>
+    </div>
+    <div id="songs-ui" class="songs-ui" hidden>
+      <div class="row tags" id="tags"></div>
+      <div class="row field"><input id="song-q" class="text" type="search" placeholder="Search free songs" autocomplete="off" /><button class="chip chrome" id="song-go" type="button">Go</button></div>
+      <div class="row field" id="key-row"><input id="song-key" class="text" type="text" placeholder="Paste your free Jamendo client id" autocomplete="off" spellcheck="false" /><button class="chip chrome" id="key-save" type="button">Save</button></div>
+    </div>
+    <div class="list" id="shelf-list"></div>
+    <p class="msg" id="shelf-msg"></p>
+    <div class="row"><button class="link" id="shelf-back" type="button">‹ Back</button></div>
+  </section>
+
+  <!-- 2 · WORLD -->
+  <section class="screen" id="s-world">
+    <div class="namebar">
+      <button class="arrow chrome" data-step="-1" aria-label="Previous world" type="button">‹</button>
+      <h1 class="wname" id="w-name">EARTH</h1>
+      <button class="arrow chrome" data-step="1" aria-label="Next world" type="button">›</button>
+    </div>
+    <div class="meters">
+      <div class="meter"><label>Pitch</label><div class="track center"><b id="m-pitch"></b></div><em id="m-pitch-v">0 st</em></div>
+      <div class="meter"><label>Weight</label><div class="track"><b id="m-weight"></b></div><em id="m-weight-v"></em></div>
+      <div class="meter"><label>Echo</label><div class="track"><b id="m-echo"></b></div><em id="m-echo-v"></em></div>
+    </div>
+    <div class="orbs" id="orbs-world"></div>
+    <div class="row">
+      <button class="link" id="back-music" type="button">‹ Song</button>
+      <button id="hear" class="liquid pill" type="button"><span class="ring"></span><span class="lbl">Hear it</span></button>
+      <button class="chip chrome" id="to-design" type="button">✎ Design</button>
+    </div>
+  </section>
+
+  <!-- 2b · DESIGN YOUR OWN WORLD -->
+  <section class="screen tall" id="s-design">
+    <h2 class="wname sm" id="d-name">NAME</h2>
+    <div class="row gases" id="d-gases"></div>
+    <div class="sl"><label>Heat</label><input id="d-T" type="range" min="60" max="800" step="5" /><em id="d-T-v"></em></div>
+    <div class="sl"><label>Pressure</label><input id="d-P" type="range" min="-2" max="2" step="0.05" /><em id="d-P-v"></em></div>
+    <div class="row stats"><span id="d-c"></span><span id="d-st"></span></div>
+    <p class="msg" id="d-note"></p>
+    <div class="row">
+      <button class="link" id="d-back" type="button">‹ Worlds</button>
+      <button id="d-hear" class="liquid pill" type="button"><span class="ring"></span><span class="lbl">Hear it</span></button>
+      <button class="chip chrome" id="d-share" type="button">Share</button>
+    </div>
+  </section>
+
+  <!-- 3 · PLAY -->
+  <section class="screen" id="s-play">
+    <div class="titlebar">
+      <h2 id="p-world">EARTH</h2>
+      <p id="p-track">Ambient pad</p>
+      <span class="chip static" id="p-chip">0 st</span>
+    </div>
+    <div class="bars" id="bars"></div>
+    <div class="orbs" id="orbs-play"></div>
+    <div class="row ctrl">
+      <button class="link" id="back-world" type="button">‹ Worlds</button>
+      <button id="toggle" class="round liquid" type="button" aria-label="Play or pause"><span class="ring"></span><svg viewBox="0 0 24 24" width="26" height="26"><g id="ico-pause"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></g><path id="ico-play" d="M8 5.5v13l11-6.5z" style="display:none"/></svg></button>
+      <div class="r2"><button class="chip chrome" id="soft" type="button" title="Soft eases the pitch shift to 60%">Real</button><button class="chip chrome rec" data-rec type="button">● Clip</button></div>
+    </div>
+  </section>
+
+  <!-- 4 · VOICE -->
+  <section class="screen" id="s-voice">
+    <p class="kicker">Your voice, over there</p>
+    <div class="orbs" id="orbs-voice"></div>
+    <button id="mic" class="round liquid" type="button" aria-label="Record your voice"><span class="ring"></span><svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-5a3.5 3.5 0 0 0-7 0v5A3.5 3.5 0 0 0 12 15zm6-3.5a1 1 0 1 0-2 0 4 4 0 0 1-8 0 1 1 0 1 0-2 0 6 6 0 0 0 5 5.9V20H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-2.6a6 6 0 0 0 5-5.9z"/></svg></button>
+    <p class="msg" id="v-msg">Tap, say something, tap again</p>
+    <div class="row field"><input id="say" class="text" type="text" maxlength="140" placeholder="or type something to say" autocomplete="off" /><button class="chip chrome" id="say-go" type="button">Say</button></div>
+    <div class="row">
+      <button class="link" id="voice-back" type="button">‹ Back</button>
+      <button class="chip chrome" id="live" type="button">Live mic</button>
+      <button class="chip chrome rec" data-rec type="button">● Clip</button>
+    </div>
+  </section>
+
+  <!-- 5 · PLAY THE PLANET -->
+  <section class="screen slim" id="s-pad">
+    <p class="kicker">Tap and drag on the planet</p>
+    <div class="orbs" id="orbs-pad"></div>
+    <div class="row">
+      <button class="link" id="pad-back" type="button">‹ Back</button>
+      <button class="chip chrome rec" data-rec type="button">● Clip</button>
+    </div>
+  </section>
+
+  <div id="toast" role="status"></div>
+  <div id="clip" hidden>
+    <div class="clip-card">
+      <video id="clip-video" playsinline controls loop></video>
+      <div class="row">
+        <button class="chip chrome" id="clip-close" type="button">Close</button>
+        <button class="chip chrome" id="clip-save" type="button">Save</button>
+        <button class="chip chrome" id="clip-share" type="button">Share</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
