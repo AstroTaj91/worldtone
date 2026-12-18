@@ -7,7 +7,7 @@
 // Sound speed c = sqrt(gamma R T / M), then the same model as "Design your own".
 import { worldFromMix } from './design.js';
 
-const SCENARIO = {
+export const SCENARIO = {
   rocky: { M: 28.01, g: 1.4, v: 0, giant: false, label: 'rocky, assumed nitrogen air' },
   mini: { M: 4.0, g: 1.4, v: 0.4, giant: true, label: 'mini-Neptune, assumed hydrogen-rich' },
   giant: { M: 2.3, g: 1.4, v: 0.4, giant: true, label: 'gas giant, assumed solar hydrogen and helium' }

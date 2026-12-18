@@ -4,6 +4,7 @@ import { Engine, makeSample } from './audio.js';
 import { createScene } from './scene.js';
 import { GASES, T_MIN, T_MAX, V_MIN, V_MAX, DEFAULT_DESIGN, worldFrom, speedOf, pressureLabel, encodeDesign, decodeDesign } from './design.js';
 import { NEARBY } from './nearby.js';
+import { CATALOG, catalogWorld, KIND_LABEL } from './planets.js';
 import { RECORDINGS, RECORDINGS_NOTE, urlToBuffer } from './recordings.js';
 import { TAGS, getKey, setKey, searchTracks, fetchAudio } from './catalog.js';
 import * as Tone from 'tone';
@@ -81,6 +82,13 @@ function buildOrbs(host) {
 ['world', 'play', 'voice', 'pad'].forEach((n) => buildOrbs($('#orbs-' + n)));
 function buildNearby() {
   const host = $('#nearby');
+  const all = document.createElement('button');
+  all.type = 'button';
+  all.className = 'chip chrome';
+  all.id = 'to-catalog';
+  all.textContent = `Known exoplanets · ${CATALOG.length.toLocaleString()} ›`;
+  all.addEventListener('click', () => { show('catalog'); renderCatalog(); });
+  host.appendChild(all);
   NEARBY.forEach((w) => {
     const i = WORLDS.indexOf(w);
     const b = document.createElement('button');
@@ -94,6 +102,50 @@ function buildNearby() {
   });
 }
 buildNearby();
+/* ---------- known exoplanets browser ---------- */
+const cat = { q: '', sort: 'new', kind: '', shown: 60, pick: -1 };
+function renderCatalog(more) {
+  if (!more) cat.shown = 60;
+  let list = CATALOG;
+  if (cat.kind) list = list.filter((c) => c.kind === cat.kind);
+  if (cat.q) list = list.filter((c) => c.q.includes(cat.q));
+  list = [...list].sort(cat.sort === 'new' ? (a, b) => b.year - a.year || a.ly - b.ly : (a, b) => a.ly - b.ly);
+  const host = $('#c-list');
+  if (!more) host.scrollTop = 0;
+  host.innerHTML = '';
+  list.slice(0, cat.shown).forEach((c) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'crow';
+    const hue = Math.max(0, Math.min(1, (c.T - 80) / 900));
+    b.innerHTML = `<i style="background:radial-gradient(circle at 35% 30%,hsl(${Math.round(220 - hue * 200)} 70% 75%),hsl(${Math.round(220 - hue * 200)} 60% 30%))"></i><span><b></b><small></small></span><em>${KIND_LABEL[c.kind]}</em>`;
+    b.querySelector('b').textContent = c.name;
+    b.querySelector('small').textContent = `${c.host} · found ${c.year} · ${c.ly < 100 ? c.ly.toFixed(1) : Math.round(c.ly).toLocaleString()} ly`;
+    b.addEventListener('click', () => pickCatalog(c));
+    host.appendChild(b);
+  });
+  if (list.length > cat.shown) {
+    const m = document.createElement('button');
+    m.type = 'button';
+    m.className = 'chip chrome cmore';
+    m.textContent = 'Show more';
+    m.addEventListener('click', () => { cat.shown += 120; renderCatalog(true); });
+    host.appendChild(m);
+  }
+  $('#c-count').textContent = `${list.length.toLocaleString()} worlds`;
+}
+function pickCatalog(c) {
+  const w = catalogWorld(c);
+  if (cat.pick < 0) { cat.pick = WORLDS.length; WORLDS.push(w); } else WORLDS[cat.pick] = w;
+  selectWorld(cat.pick);
+  show('world');
+}
+let catT = 0;
+$('#c-q').addEventListener('input', (e) => { clearTimeout(catT); catT = setTimeout(() => { cat.q = e.target.value.trim().toLowerCase(); renderCatalog(); }, 150); });
+$('#c-sort').addEventListener('click', (e) => { const b = e.target.closest('[data-sort]'); if (!b) return; cat.sort = b.dataset.sort; $$('#c-sort .chip').forEach((x) => x.classList.toggle('on', x === b)); renderCatalog(); });
+$('#c-kind').addEventListener('click', (e) => { const b = e.target.closest('[data-kind]'); if (!b) return; cat.kind = b.dataset.kind; $$('#c-kind .chip').forEach((x) => x.classList.toggle('on', x === b)); renderCatalog(); });
+$('#c-back').addEventListener('click', () => show('world'));
+
 function refreshCustomOrb() {
   const w = WORLDS[CUSTOM];
   $$('.orbs').forEach((host) => {
@@ -141,6 +193,7 @@ function layoutFor(screen) {
   switch (screen) {
     case 'music': return [0.27, 0.78];
     case 'shelf': return [0.17, 0.5];
+    case 'catalog': return [0.15, 0.42];
     case 'design': return [0.2, 0.58];
     case 'voice': return [0.27, 0.78];
     case 'pad': return [0.4, 1.22];

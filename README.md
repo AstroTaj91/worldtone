@@ -49,3 +49,6 @@ MIT, see `LICENSE`. Dependencies: three.js (MIT), Tone.js (MIT).
 ## Nearby worlds
 
 Ten real planets around the closest stars (data: NASA Exoplanet Archive, 2026-12-18), each shown with its host star and distance. None has a measured atmosphere yet, so each gets an assumed one by size (rocky: nitrogen air, mini-Neptune: hydrogen-rich, gas giant: solar hydrogen and helium) at its equilibrium temperature. Sound speed is c = sqrt(gamma R T / M). These are modelled scenarios, not measurements. See `src/nearby.js`.
+
+## Known exoplanets
+The "Known exoplanets" button lists 5,878 confirmed planets with a known size and temperature (NASA Exoplanet Archive, pscomppars, 18 Dec 2026), sortable by newest discovery or distance and filterable by type. None has a measured atmosphere here: each gets the same assumed, labelled atmosphere as the nearby worlds. Modelled, not measured. Not affiliated with or endorsed by NASA.

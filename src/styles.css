@@ -198,3 +198,17 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bor
 .chip.near small{font-size:10px;color:var(--dim)}
 .nearby{flex:none;min-height:42px;align-items:center}
 .wname.sm{font-size:clamp(20px,5.6vw,26px);letter-spacing:.16em;padding-left:.16em;white-space:nowrap}
+
+/* known exoplanets */
+.cq{width:100%;padding:10px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:inherit;font:inherit;font-size:14px}
+.cf{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.cf .chip{padding:6px 12px;font-size:12px}
+.clist{flex:1;min-height:0;width:100%;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:2px 2px 4px}
+.crow{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border-radius:14px;text-align:left;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:inherit;flex:none}
+.crow i{width:24px;height:24px;border-radius:50%;flex:none;box-shadow:inset -2px -3px 5px rgba(0,0,0,.5)}
+.crow span{display:flex;flex-direction:column;line-height:1.2;min-width:0;flex:1}
+.crow b{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crow small{font-size:11px;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crow em{font-style:normal;font-size:10px;letter-spacing:.08em;text-transform:uppercase;opacity:.75;flex:none}
+.cmore{flex:none;align-self:center}
+.cnt{font-size:11px;opacity:.65;margin-left:auto}

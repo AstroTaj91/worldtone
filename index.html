@@ -86,6 +86,24 @@
     </div>
   </section>
 
+  <!-- 2a · KNOWN EXOPLANETS -->
+  <section class="screen tall" id="s-catalog">
+    <h2 class="wname sm" id="c-title">KNOWN EXOPLANETS</h2>
+    <input id="c-q" class="cq" type="search" placeholder="Search a planet or star" autocomplete="off" />
+    <div class="row cf" id="c-sort">
+      <button class="chip chrome on" data-sort="new" type="button">Newest</button>
+      <button class="chip chrome" data-sort="near" type="button">Closest</button>
+    </div>
+    <div class="row cf" id="c-kind">
+      <button class="chip chrome on" data-kind="" type="button">All</button>
+      <button class="chip chrome" data-kind="rocky" type="button">Rocky</button>
+      <button class="chip chrome" data-kind="mini" type="button">Mini-Neptune</button>
+      <button class="chip chrome" data-kind="giant" type="button">Giant</button>
+    </div>
+    <div class="clist" id="c-list"></div>
+    <div class="row"><button class="link" id="c-back" type="button">‹ Worlds</button><span class="cnt" id="c-count"></span></div>
+  </section>
+
   <!-- 2b · DESIGN YOUR OWN WORLD -->
   <section class="screen tall" id="s-design">
     <h2 class="wname sm" id="d-name">NAME</h2>
