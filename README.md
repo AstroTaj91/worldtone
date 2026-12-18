@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25373468.svg)](https://doi.org/10.5281/zenodo.25373468) Software archive (v1.1.0). Companion paper: [10.5281/zenodo.25373097](https://doi.org/10.5281/zenodo.25373097).
 
-Hear any sound as it would be heard on another world. Pick a sound (your own voice, a file, free songs) and a world
+Hear any sound as it would be heard on another world. Pick a sound (your own voice, a file, a built-in sample or a space recording) and a world
 (Earth, Mars, Titan, Venus, Jupiter, the invented Sarin and Vọng, or a planet you design) and the audio gets that
 world's pitch shift, muffling and echo. 3D chrome planet, runs in the browser, no account, recordings never leave your device.
 
@@ -32,11 +32,12 @@ Real work on this topic: Leighton and Petculescu on music and voices on Venus, M
     npm run build      # dist/index.html, one self contained file
 
 ## Free songs (Jamendo)
-Get a free client id at https://developer.jamendo.com and paste it into the Songs tab, or set `VITE_JAMENDO_ID` at
-build time. Every track keeps its own Creative Commons licence and the app shows artist and licence. Keep that credit.
+The hosted app no longer shows a Songs tab: it needs a Jamendo client id that visitors would have to supply. The code is still
+in `src/catalog.js` and `src/main.js` (add the Songs buttons back in `index.html` and set `VITE_JAMENDO_ID` to use it).
+Every Jamendo track keeps its own Creative Commons licence; keep the artist and licence credit.
 
 ## Space recordings
-Not included. See `src/audio/README.md` to add your own clips.
+The hosted app loads them from https://github.com/AstroTaj91/worldtone-audio. See `src/audio/README.md` to use your own clips.
 
 ## Deploy on Vercel
 Import the repo, framework Vite, output `dist`. `api/relay.js` is an optional serverless proxy used only when a browser
