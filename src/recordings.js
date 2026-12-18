@@ -5,7 +5,10 @@
 // Audio files are not part of the open source release (their licences are not ours to grant).
 // To enable the space shelf, add your own clips named like these to src/audio/ (see src/audio/README.md).
 const found = import.meta.glob('./audio/*.mp3', { eager: true, query: '?url', import: 'default' });
-const clip = (name) => found['./audio/' + name + '.mp3'];
+// The hosted app loads the clips from a separate audio host (they are kept out of this repository).
+// Local files in src/audio/ take priority, so forks can supply their own.
+const AUDIO_BASE = 'https://worldtone-audio.vercel.app/';
+const clip = (name) => found['./audio/' + name + '.mp3'] || AUDIO_BASE + name + '.mp3';
 
 // world: the index in WORLDS that fits the clip best (so tapping it also picks the planet)
 const ALL = [
