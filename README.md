@@ -1,5 +1,7 @@
 # Worldtone
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25373468.svg)](https://doi.org/10.5281/zenodo.25373468) Software archive (v1.1.0). Companion paper: [10.5281/zenodo.25373097](https://doi.org/10.5281/zenodo.25373097).
+
 Hear any sound as it would be heard on another world. Pick a sound (your own voice, a file, free songs) and a world
 (Earth, Mars, Titan, Venus, Jupiter, the invented Sarin and Vọng, or a planet you design) and the audio gets that
 world's pitch shift, muffling and echo. 3D chrome planet, runs in the browser, no account, recordings never leave your device.
