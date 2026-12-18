@@ -78,7 +78,7 @@
     </div>
     <div class="orbs" id="orbs-world"></div>
     <div class="nearby" id="nearby" aria-label="Nearby worlds around the closest stars"></div>
-    <p class="wnote" id="w-note"></p>
+    <p class="wnote"><span id="w-note"></span> <button class="info chrome sm" type="button" aria-label="How these sounds are made" data-info hidden id="w-info">i</button></p>
     <div class="row">
       <button class="link" id="back-music" type="button">‹ Song</button>
       <button id="hear" class="liquid pill" type="button"><span class="ring"></span><span class="lbl">Hear it</span></button>
@@ -88,7 +88,11 @@
 
   <!-- 2a · KNOWN EXOPLANETS -->
   <section class="screen tall" id="s-catalog">
-    <h2 class="wname sm" id="c-title">KNOWN EXOPLANETS</h2>
+    <div class="ctop"><h2 class="wname sm" id="c-title">KNOWN EXOPLANETS</h2><button class="info chrome" type="button" aria-label="How these sounds are made" data-info>i</button></div>
+    <div class="row cf tabs" id="c-tab">
+      <button class="chip chrome on" data-tab="m" type="button">Measured</button>
+      <button class="chip chrome" data-tab="all" type="button">All known</button>
+    </div>
     <input id="c-q" class="cq" type="search" placeholder="Search a planet or star" autocomplete="off" />
     <div class="row cf" id="c-sort">
       <button class="chip chrome on" data-sort="new" type="button">Newest</button>
@@ -103,6 +107,17 @@
     <div class="clist" id="c-list"></div>
     <div class="row"><button class="link" id="c-back" type="button">‹ Worlds</button><span class="cnt" id="c-count"></span></div>
   </section>
+
+  <div class="infobox" id="infobox" role="dialog" aria-modal="true" aria-labelledby="ib-h" hidden>
+    <div class="ibcard">
+      <h3 id="ib-h">How these sounds are made</h3>
+      <p><b class="gold">Measured</b> Telescopes (mostly JWST) read starlight that filters through, or glows from, a planet's atmosphere. That reveals the gas mix in the <b>high, thin upper layers</b>, not at any surface. From the mix (heavy elements compared with the Sun, and the carbon to oxygen ratio) we work out how heavy the air is, add the planet's temperature, and get its speed of sound.</p>
+      <p><b>Assumed</b> No measurement yet. We guess the air from the planet's size: rocky planets get nitrogen air, mid-size planets hydrogen-rich air, giants hydrogen and helium.</p>
+      <p><b>Either way</b> the temperature is the planet's equilibrium temperature from its star, not a measured one. Sound faster than four times Earth's plays capped at two octaves up so it stays listenable; the true speed is still shown.</p>
+      <p class="dim">Data: ExoComp library (Lothringer et al. 2025) and the NASA Exoplanet Archive. Not affiliated with or endorsed by NASA.</p>
+      <button class="chip chrome" type="button" id="ib-close">Got it</button>
+    </div>
+  </div>
 
   <!-- 2b · DESIGN YOUR OWN WORLD -->
   <section class="screen tall" id="s-design">

@@ -4,7 +4,7 @@ import { Engine, makeSample } from './audio.js';
 import { createScene } from './scene.js';
 import { GASES, T_MIN, T_MAX, V_MIN, V_MAX, DEFAULT_DESIGN, worldFrom, speedOf, pressureLabel, encodeDesign, decodeDesign } from './design.js';
 import { NEARBY } from './nearby.js';
-import { CATALOG, catalogWorld, KIND_LABEL } from './planets.js';
+import { CATALOG, catalogWorld, KIND_LABEL, MEASURED, measuredWorld, solarX } from './planets.js';
 import { RECORDINGS, RECORDINGS_NOTE, urlToBuffer } from './recordings.js';
 import { TAGS, getKey, setKey, searchTracks, fetchAudio } from './catalog.js';
 import * as Tone from 'tone';
@@ -103,11 +103,12 @@ function buildNearby() {
 }
 buildNearby();
 /* ---------- known exoplanets browser ---------- */
-const cat = { q: '', sort: 'new', kind: '', shown: 60, pick: -1 };
+const cat = { q: '', sort: 'new', kind: '', shown: 60, pick: -1, tab: 'm' };
 function renderCatalog(more) {
   if (!more) cat.shown = 60;
-  let list = CATALOG;
-  if (cat.kind) list = list.filter((c) => c.kind === cat.kind);
+  let list = cat.tab === 'm' ? MEASURED : CATALOG;
+  $('#c-kind').hidden = cat.tab === 'm';
+  if (cat.kind && cat.tab !== 'm') list = list.filter((c) => c.kind === cat.kind);
   if (cat.q) list = list.filter((c) => c.q.includes(cat.q));
   list = [...list].sort(cat.sort === 'new' ? (a, b) => b.year - a.year || a.ly - b.ly : (a, b) => a.ly - b.ly);
   const host = $('#c-list');
@@ -116,11 +117,12 @@ function renderCatalog(more) {
   list.slice(0, cat.shown).forEach((c) => {
     const b = document.createElement('button');
     b.type = 'button';
-    b.className = 'crow';
+    const mm = c.measured ? c : c.m;
+    b.className = 'crow' + (mm ? ' meas' : '');
     const hue = Math.max(0, Math.min(1, (c.T - 80) / 900));
-    b.innerHTML = `<i style="background:radial-gradient(circle at 35% 30%,hsl(${Math.round(220 - hue * 200)} 70% 75%),hsl(${Math.round(220 - hue * 200)} 60% 30%))"></i><span><b></b><small></small></span><em>${KIND_LABEL[c.kind]}</em>`;
+    b.innerHTML = `<i style="background:radial-gradient(circle at 35% 30%,hsl(${Math.round(220 - hue * 200)} 70% 75%),hsl(${Math.round(220 - hue * 200)} 60% 30%))"></i><span><b></b><small></small></span><em class="${mm ? 'gold' : ''}">${mm ? 'Measured' : KIND_LABEL[c.kind]}</em>`;
     b.querySelector('b').textContent = c.name;
-    b.querySelector('small').textContent = `${c.host} · found ${c.year} · ${c.ly < 100 ? c.ly.toFixed(1) : Math.round(c.ly).toLocaleString()} ly`;
+    b.querySelector('small').textContent = `${c.host} · found ${c.year} · ${c.ly < 100 ? c.ly.toFixed(1) : Math.round(c.ly).toLocaleString()} ly` + (mm ? ` · ${solarX(mm.mh)}× solar metals` : '');
     b.addEventListener('click', () => pickCatalog(c));
     host.appendChild(b);
   });
@@ -132,10 +134,11 @@ function renderCatalog(more) {
     m.addEventListener('click', () => { cat.shown += 120; renderCatalog(true); });
     host.appendChild(m);
   }
-  $('#c-count').textContent = `${list.length.toLocaleString()} worlds`;
+  $('#c-count').textContent = `${list.length.toLocaleString()} ${cat.tab === 'm' ? 'measured' : ''} worlds`.replace('  ', ' ');
 }
 function pickCatalog(c) {
-  const w = catalogWorld(c);
+  const mm = c.measured ? c : c.m;
+  const w = mm ? measuredWorld(mm) : catalogWorld(c);
   if (cat.pick < 0) { cat.pick = WORLDS.length; WORLDS.push(w); } else WORLDS[cat.pick] = w;
   selectWorld(cat.pick);
   show('world');
@@ -145,6 +148,16 @@ $('#c-q').addEventListener('input', (e) => { clearTimeout(catT); catT = setTimeo
 $('#c-sort').addEventListener('click', (e) => { const b = e.target.closest('[data-sort]'); if (!b) return; cat.sort = b.dataset.sort; $$('#c-sort .chip').forEach((x) => x.classList.toggle('on', x === b)); renderCatalog(); });
 $('#c-kind').addEventListener('click', (e) => { const b = e.target.closest('[data-kind]'); if (!b) return; cat.kind = b.dataset.kind; $$('#c-kind .chip').forEach((x) => x.classList.toggle('on', x === b)); renderCatalog(); });
 $('#c-back').addEventListener('click', () => show('world'));
+$('#c-tab').addEventListener('click', (e) => { const b = e.target.closest('[data-tab]'); if (!b) return; cat.tab = b.dataset.tab; $$('#c-tab .chip').forEach((x) => x.classList.toggle('on', x === b)); renderCatalog(); });
+$('#c-tab [data-tab=m]').textContent = `Measured · ${MEASURED.length}`;
+$('#c-tab [data-tab=all]').textContent = `All known · ${CATALOG.length.toLocaleString()}`;
+const ib = $('#infobox');
+let ibFrom = null;
+$$('[data-info]').forEach((b) => b.addEventListener('click', () => { ibFrom = b; ib.hidden = false; $('#ib-close').focus(); }));
+const ibShut = () => { ib.hidden = true; ibFrom && ibFrom.focus(); };
+$('#ib-close').addEventListener('click', ibShut);
+ib.addEventListener('click', (e) => { if (e.target === ib) ibShut(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !ib.hidden) ibShut(); });
 
 function refreshCustomOrb() {
   const w = WORLDS[CUSTOM];
@@ -172,7 +185,10 @@ function paintWorld() {
   $('#w-name').textContent = w.name;
   $('#w-name').classList.toggle('sm', w.name.length > 11);
   $('#w-sub').textContent = w.nearby ? `orbits ${w.host} · ${w.ly.toFixed(1)} light-years away` : '';
-  $('#w-note').textContent = w.nearby ? `Assumed ${w.scenario.split(', ')[1].replace('assumed ', '')}, ${Math.round(w.T)} K. Modelled, not measured.` : '';
+  $('#w-note').textContent = !w.nearby ? '' : w.measured
+    ? `Measured gas mix, upper atmosphere: ${solarX(w.mh)}× solar metals, C/O ${w.co}. Sound ${Math.round(w.cRaw).toLocaleString()} m/s${w.capped ? ', played capped at 2 octaves up' : ''}.`
+    : `Assumed ${w.scenario.split(', ')[1].replace('assumed ', '')}, ${Math.round(w.T)} K. Modelled, not measured.`;
+  $('#w-info').hidden = !w.nearby;
   $$('#nearby .near').forEach((b) => b.classList.toggle('on', Number(b.dataset.i) === state.world));
   $('#p-world').textContent = w.name;
   const st = (p.val === '0' ? '0' : p.val.replace(/[\d.]+/, (n) => (parseFloat(n) * soft).toFixed(1)));

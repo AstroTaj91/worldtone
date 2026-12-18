@@ -2,6 +2,7 @@
 // Row: name, host, discovery year, distance (light-years), equilibrium temperature (K), radius (Earth radii).
 // None has a measured atmosphere here: each gets the same ASSUMED one as the nearby worlds, by size.
 import rows from './planets.json';
+import mrows from './measured.json';
 import { worldFromMix } from './design.js';
 import { SCENARIO } from './nearby.js';
 
@@ -16,3 +17,17 @@ export function catalogWorld(c) {
     { M: s.M, g: s.g, T: c.T, v: s.v, giant: s.giant }
   );
 }
+
+// Measured worlds: gas mix measured high in the atmosphere by JWST or 8-metre telescopes
+// (ExoComp library, Lothringer et al. 2025, MIT licence; published or in-press results only).
+// Row: name, host, year, ly, T (K), radius, [M/H] (log10 x solar), C/O, mean molecular weight (g/mol), c, c low, c high (m/s), references.
+export const MEASURED = mrows.map(([name, host, year, ly, T, r, mh, co, mu, c, clo, chi, refs]) => ({ name, host, year, ly, T, r, mh, co, mu, c, clo, chi, refs, kind: kindOf(r), measured: true, q: (name + ' ' + host).toLowerCase() }));
+const byName = new Map(MEASURED.map((m) => [m.name, m]));
+CATALOG.forEach((c) => { if (byName.has(c.name)) c.m = byName.get(c.name); });
+export function measuredWorld(m) {
+  return worldFromMix(
+    { id: 'cat', name: m.name.toUpperCase(), host: m.host, ly: m.ly, nearby: true, measured: true, kind: m.kind, mh: m.mh, co: m.co, mu: m.mu, refs: m.refs, scenario: 'measured', radius: m.r, year: m.year },
+    { M: m.mu, g: 1.4, T: m.T, v: 0.4, giant: true }
+  );
+}
+export const solarX = (mh) => { const x = 10 ** mh; return x >= 10 ? Math.round(x) : x >= 1 ? x.toFixed(1).replace(/\.0$/, '') : x.toFixed(2); };
