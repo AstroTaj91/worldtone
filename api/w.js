@@ -1,6 +1,9 @@
 // Share page for one world: /w/<id>. Chat apps read the preview tags from here, people are sent to the app.
 const WORLDS = {
-  earth: 'Earth', mars: 'Mars', titan: 'Titan', venus: 'Venus', jupiter: 'Jupiter', sarin: 'Sarin', vong: 'Vong'
+  earth: 'Earth', mars: 'Mars', titan: 'Titan', venus: 'Venus', jupiter: 'Jupiter', sarin: 'Sarin', vong: 'Vong',
+  'proxima-b': 'Proxima b', 'barnard-b': 'Barnard b', 'epsilon-eridani-b': 'Epsilon Eridani b', 'gj-887-c': 'GJ 887 c',
+  'ross-128-b': 'Ross 128 b', 'gliese-725-a-b': 'Gliese 725 A b', 'gj-15-a-b': 'GJ 15 A b', 'tau-ceti-f': 'Tau Ceti f',
+  'epsilon-indi-a-b': 'Epsilon Indi A b', 'gj-1061-d': 'GJ 1061 d'
 };
 export default function handler(req, res) {
   const id = String(req.query.id || '').toLowerCase();

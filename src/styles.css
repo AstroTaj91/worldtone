@@ -89,6 +89,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 
 /* orbs */
 .orbs{display:flex;gap:clamp(5px,2.2vw,12px);justify-content:center;width:100%;margin-bottom:14px}
+#s-world .orbs{margin-bottom:22px}
 .orb{position:relative;width:clamp(28px,8.4vw,44px);aspect-ratio:1;border-radius:50%;flex:none;
   box-shadow:inset -4px -5px 8px rgba(0,0,0,.55),inset 3px 3px 6px rgba(255,255,255,.28),0 4px 10px rgba(0,0,0,.5);
   transition:transform .35s cubic-bezier(.3,1.6,.4,1),box-shadow .4s;opacity:.7}
@@ -184,3 +185,16 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bor
 .clip-card video{max-height:58vh;max-width:86vw;border-radius:22px;background:#000;box-shadow:0 20px 60px rgba(0,0,0,.7),0 0 50px rgba(var(--g),.25)}
 @media (max-height:700px){.screen.tall{height:62%}}
 [hidden]{display:none!important}
+
+/* nearby worlds */
+.wsub{margin:-4px 0 6px;text-align:center;font-size:12px;letter-spacing:.06em;color:rgb(var(--g));min-height:15px}
+.wnote{margin:0 0 4px;padding:0 14px;text-align:center;font-size:11px;line-height:1.3;color:var(--dim);min-height:14px}
+.nearby{display:flex;gap:8px;width:100%;overflow-x:auto;padding:2px 14px 6px;scrollbar-width:none;margin-bottom:2px}
+.nearby::-webkit-scrollbar{display:none}
+.chip.near{display:flex;align-items:center;gap:7px;padding:5px 11px 5px 6px;flex:none;text-align:left}
+.chip.near i{width:22px;height:22px;border-radius:50%;flex:none;box-shadow:inset -2px -3px 5px rgba(0,0,0,.5)}
+.chip.near span{display:flex;flex-direction:column;line-height:1.15}
+.chip.near b{font-size:11px;letter-spacing:.12em;font-weight:600}
+.chip.near small{font-size:10px;color:var(--dim)}
+.nearby{flex:none;min-height:42px;align-items:center}
+.wname.sm{font-size:clamp(20px,5.6vw,26px);letter-spacing:.16em;padding-left:.16em;white-space:nowrap}

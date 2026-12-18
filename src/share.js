@@ -74,6 +74,7 @@ export async function recordClip({ engine, view, info, seconds = 10, onTick, sig
     ctx.fillStyle = '#8a97a6';
     ctx.font = '400 26px ui-rounded, Inter, system-ui, sans-serif';
     ctx.fillText(i.line, W / 2, 1004);
+    if (i.host) { ctx.fillStyle = `rgb(${i.g})`; ctx.font = '500 24px ui-rounded, Inter, system-ui, sans-serif'; ctx.fillText(i.host, W / 2, 1044); }
     // bars
     const { bars } = engine.spectrum(24);
     const bw = 14, gap = 10, total = 24 * bw + 23 * gap;

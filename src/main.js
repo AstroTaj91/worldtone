@@ -3,6 +3,7 @@ import { WORLDS, pitchLabel, orbBackground } from './worlds.js';
 import { Engine, makeSample } from './audio.js';
 import { createScene } from './scene.js';
 import { GASES, T_MIN, T_MAX, V_MIN, V_MAX, DEFAULT_DESIGN, worldFrom, speedOf, pressureLabel, encodeDesign, decodeDesign } from './design.js';
+import { NEARBY } from './nearby.js';
 import { RECORDINGS, RECORDINGS_NOTE, urlToBuffer } from './recordings.js';
 import { TAGS, getKey, setKey, searchTracks, fetchAudio } from './catalog.js';
 import * as Tone from 'tone';
@@ -47,6 +48,8 @@ try {
 const CUSTOM = 7;
 let design = { ...DEFAULT_DESIGN };
 WORLDS.push(worldFrom(design));
+// slots 8 and up: real planets around the nearest stars (see nearby.js)
+NEARBY.forEach((w) => WORLDS.push(w));
 
 const state = { screen: 'music', world: 0, title: '', loaded: false, playing: false, prev: 'music' };
 const LIVE_SCREENS = ['voice', 'pad', 'design'];
@@ -64,6 +67,7 @@ function toast(msg, ms = 2600) {
 function buildOrbs(host) {
   host.innerHTML = '';
   WORLDS.forEach((w, i) => {
+    if (i > CUSTOM) return; // nearby worlds live in their own list
     const b = document.createElement('button');
     b.className = 'orb';
     b.type = 'button';
@@ -75,6 +79,21 @@ function buildOrbs(host) {
   });
 }
 ['world', 'play', 'voice', 'pad'].forEach((n) => buildOrbs($('#orbs-' + n)));
+function buildNearby() {
+  const host = $('#nearby');
+  NEARBY.forEach((w) => {
+    const i = WORLDS.indexOf(w);
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip chrome near';
+    b.dataset.i = i;
+    b.style.setProperty('--g', w.g);
+    b.innerHTML = `<i style="background:${orbBackground(w)}"></i><span><b>${w.name}</b><small>${w.host} · ${w.ly.toFixed(1)} ly</small></span>`;
+    b.addEventListener('click', () => selectWorld(i));
+    host.appendChild(b);
+  });
+}
+buildNearby();
 function refreshCustomOrb() {
   const w = WORLDS[CUSTOM];
   $$('.orbs').forEach((host) => {
@@ -99,6 +118,10 @@ function paintWorld() {
   const soft = engine.soft ? 0.6 : 1;
   app.style.setProperty('--g', w.g);
   $('#w-name').textContent = w.name;
+  $('#w-name').classList.toggle('sm', w.name.length > 11);
+  $('#w-sub').textContent = w.nearby ? `orbits ${w.host} · ${w.ly.toFixed(1)} light-years away` : '';
+  $('#w-note').textContent = w.nearby ? `Assumed ${w.scenario.split(', ')[1].replace('assumed ', '')}, ${Math.round(w.T)} K. Modelled, not measured.` : '';
+  $$('#nearby .near').forEach((b) => b.classList.toggle('on', Number(b.dataset.i) === state.world));
   $('#p-world').textContent = w.name;
   const st = (p.val === '0' ? '0' : p.val.replace(/[\d.]+/, (n) => (parseFloat(n) * soft).toFixed(1)));
   $('#m-pitch-v').textContent = st + ' st';
@@ -566,6 +589,7 @@ function clipInfo() {
   return {
     name: w.name, a: w.a, b: w.b, g: w.g,
     shift: Math.abs(st) < 0.05 ? 'same pitch as Earth' : (st > 0 ? '↑ ' : '↓ ') + Math.abs(st).toFixed(1) + ' semitones',
+    host: w.nearby ? `orbits ${w.host} · ${w.ly.toFixed(1)} ly · assumed atmosphere` : '',
     credit: state.screen === 'play' ? (state.title || '').split(' · ').slice(1).join(' · ') : '',
     line: journey ? `stop ${journey.k + 1} of ${JOURNEY.length} on the journey` : state.screen === 'pad' ? 'played live on the planet' : state.screen === 'voice' ? 'a voice from another world' : (state.title || 'Music').split(' · ')[0].slice(0, 38)
   };

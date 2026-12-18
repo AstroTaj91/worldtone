@@ -53,8 +53,17 @@ function nameFor(gas, T, v) {
 export function worldFrom({ gas, T, v }) {
   T = clamp(Math.round(T), T_MIN, T_MAX);
   v = clamp(Math.round(v * 20) / 20, V_MIN, V_MAX);
+  return build({ id: 'yours', name: nameFor(gas, T, v), custom: true, gas, T, v, cRaw: speedOf(gas, T), giant: gas === 'h2' || gas === 'he' });
+}
+
+// Any atmosphere from its mean molecular weight M (g/mol), gamma g, temperature T (K) and log10 pressure v.
+export const speedOfMix = (M, g, T) => Math.sqrt((g * R * T) / (M / 1000));
+export function worldFromMix(extra, { M, g, T, v, giant }) {
+  return build({ ...extra, T, v, cRaw: speedOfMix(M, g, T), giant, gas: giant ? 'h2' : 'n2' });
+}
+
+function build({ cRaw, T, v, giant, gas, ...extra }) {
   const x = v;
-  const cRaw = speedOf(gas, T);
   const c = clamp(cRaw, 85, 1360); // keeps the pitch shift within about two octaves either way
   const lp = x < 0 ? 20000 * Math.pow(10, 0.5 * x) : 20000 * Math.pow(10, -0.3 * x);
   const vol = x < 0 ? 0.8 + 0.2 * x : Math.min(1, 0.8 + 0.1 * x);
@@ -65,11 +74,11 @@ export function worldFrom({ gas, T, v }) {
   const bright = clamp(0.3 + (0.3 * Math.log10(Math.max(lp, 1800) / 1800)) / 1.046, 0.25, 0.8);
   const h = hueFor(T);
   return {
-    id: 'yours', name: nameFor(gas, T, v), custom: true, gas, T, v,
+    ...extra, gas, T, v,
     c, cRaw, capped: Math.abs(cRaw - c) > 0.5,
     a: hex(hsl(h, 85, 80)), b: hex(hsl(h, 72, 40)), g: hsl(h, 90, 62).join(','),
     weight, echo, lp, vol, wet, decay, bright,
-    bands: gas === 'h2' || gas === 'he' ? 0.85 : 0.2
+    bands: giant ? 0.85 : 0.2
   };
 }
 

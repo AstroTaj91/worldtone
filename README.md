@@ -45,3 +45,7 @@ See `CITATION.cff`, or use the Zenodo DOI badge above once released.
 
 ## Licence
 MIT, see `LICENSE`. Dependencies: three.js (MIT), Tone.js (MIT).
+
+## Nearby worlds
+
+Ten real planets around the closest stars (data: NASA Exoplanet Archive, 2026-12-18), each shown with its host star and distance. None has a measured atmosphere yet, so each gets an assumed one by size (rocky: nitrogen air, mini-Neptune: hydrogen-rich, gas giant: solar hydrogen and helium) at its equilibrium temperature. Sound speed is c = sqrt(gamma R T / M). These are modelled scenarios, not measurements. See `src/nearby.js`.
