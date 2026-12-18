@@ -57,3 +57,6 @@ The "Known exoplanets" button lists 5,878 confirmed planets with a known size an
 
 ## Measured worlds
 The "Measured" tab lists 23 planets whose gas mix has been measured high in their atmospheres with JWST or 8-metre telescopes, taken from the Library of Exoplanet Atmospheric Composition Measurements in ExoComp (Lothringer, Lowson and Fu 2025, doi:10.5281/zenodo.17460496; MIT licence, Copyright (c) 2025 Joshua Lothringer; github.com/jlothringer/exocomp, commit 5bd267c). Only published or in-press transit and eclipse results are used; several measurements of one planet are combined as an error-weighted average. Metallicity and C/O are turned into a mean molecular weight with a simple chemistry model (Asplund et al. 2009 solar abundances; carbon in CO, leftover oxygen in water, nitrogen in N2, hydrogen in H2), and sound speed uses the archive equilibrium temperature. Directly imaged planets are left out for now because the library lists no atmosphere temperature for them. Sounds faster than 1,360 m/s play capped at two octaves up; the true speed is shown.
+
+## Privacy
+Worldtone uses Vercel Web Analytics to count page views, countries and devices. It sets no cookies and collects no personal data. Audio you record, upload or play stays on your device; nothing is sent to a server.
