@@ -183,10 +183,10 @@ function paintWorld() {
   const soft = engine.soft ? 0.6 : 1;
   app.style.setProperty('--g', w.g);
   $('#w-name').textContent = w.name;
-  $('#w-name').classList.toggle('sm', w.name.length > 11);
+  $('#w-name').classList.toggle('sm', w.name.length > 9);
   $('#w-sub').textContent = w.nearby ? `orbits ${w.host} · ${w.ly.toFixed(1)} light-years away` : '';
   $('#w-note').textContent = !w.nearby ? '' : w.measured
-    ? `Measured gas mix, upper atmosphere: ${solarX(w.mh)}× solar metals, C/O ${w.co}. Sound ${Math.round(w.cRaw).toLocaleString()} m/s${w.capped ? ', played capped at 2 octaves up' : ''}.`
+    ? `Measured upper air: ${solarX(w.mh)}× solar metals, C/O ${w.co}. Sound ${w.cTrue.toLocaleString()} m/s, relative pitch.`
     : `Assumed ${w.scenario.split(', ')[1].replace('assumed ', '')}, ${Math.round(w.T)} K. Modelled, not measured.`;
   $('#w-info').hidden = !w.nearby;
   $$('#nearby .near').forEach((b) => b.classList.toggle('on', Number(b.dataset.i) === state.world));

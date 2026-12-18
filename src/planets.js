@@ -24,10 +24,15 @@ export function catalogWorld(c) {
 export const MEASURED = mrows.map(([name, host, year, ly, T, r, mh, co, mu, c, clo, chi, refs]) => ({ name, host, year, ly, T, r, mh, co, mu, c, clo, chi, refs, kind: kindOf(r), measured: true, q: (name + ' ' + host).toLowerCase() }));
 const byName = new Map(MEASURED.map((m) => [m.name, m]));
 CATALOG.forEach((c) => { if (byName.has(c.name)) c.m = byName.get(c.name); });
+// Relative pitch: every measured world is slowed by the same factor so the fastest one lands on the
+// playback cap (1,360 m/s). The intervals between measured worlds stay true; the whole set is shifted down.
+const CAP = 1360;
+export const MEASURED_SHIFT = CAP / Math.max(...MEASURED.map((m) => m.c));
+export const MEASURED_SHIFT_OCT = Math.log2(1 / MEASURED_SHIFT);
 export function measuredWorld(m) {
   return worldFromMix(
-    { id: 'cat', name: m.name.toUpperCase(), host: m.host, ly: m.ly, nearby: true, measured: true, kind: m.kind, mh: m.mh, co: m.co, mu: m.mu, refs: m.refs, scenario: 'measured', radius: m.r, year: m.year },
-    { M: m.mu, g: 1.4, T: m.T, v: 0.4, giant: true }
+    { id: 'cat', name: m.name.toUpperCase(), host: m.host, ly: m.ly, nearby: true, measured: true, relative: true, cTrue: m.c, kind: m.kind, mh: m.mh, co: m.co, mu: m.mu, refs: m.refs, scenario: 'measured', radius: m.r, year: m.year },
+    { M: m.mu / MEASURED_SHIFT ** 2, g: 1.4, T: m.T, v: 0.4, giant: true }
   );
 }
 export const solarX = (mh) => { const x = 10 ** mh; return x >= 10 ? Math.round(x) : x >= 1 ? x.toFixed(1).replace(/\.0$/, '') : x.toFixed(2); };
